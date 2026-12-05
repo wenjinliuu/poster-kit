@@ -2,7 +2,7 @@
 
 **pastel-poster**：一个把任何话题做成中文信息海报的 Claude 技能。给它资料或让它上网查，它会按海报类型收集信息、选合适的图表，生成“雾彩·清透”风格的海报网页，再导出高清 PNG。财经（财报、融资、行情、产业链）和日常话题（科普、数据报告、对比评测）都能做。
 
-*A Claude skill that turns any topic into a clean Chinese infographic poster (HTML page + high-res PNG): 40+ chart and layout blocks, icons, official company wordmarks and logos from 68 stock markets.*
+*A Claude skill that turns any topic into a clean Chinese infographic poster (HTML page + high-res PNG): 40+ chart and layout blocks, icons, official company wordmarks and logos from 20 major global stock markets.*
 
 <p>
 <img src="docs/images/earnings-skhynix.jpg" width="24%" alt="财报速览">
@@ -35,7 +35,7 @@
 - **图标**：要点、步骤、时间线、卡片可以写 Lucide 图标名（1500+ 个），生成时内嵌。
 - **行情接口**：`price` 版块只写股票代码，生成时自动取日线（雅虎财经，港股、A 股可回退腾讯行情），画收盘走势或 K 线、均线、成交量、事件标记和目标价喇叭口；多只股票可以自动换算涨跌幅放一张图比较。
 - **主题背景物件**：芯片、光模块、服务器、晶圆、数据库、硬币、柱群、电池、楼群、机器人，或用几何块自己拼。
-- **真实 logo**：A 股、港股、美股、日韩台、欧洲等 68 个市场，代码写 `SZSE:300308`、`7203.T`、`2330.TW` 都行；取不到自动用首字徽章。
+- **真实 logo**：美股（含 OTC ADR）、A 股、港台、日韩、欧洲核心等 20 个主要市场，代码写 `SZSE:300308`、`7203.T`、`2330.TW` 都行；取不到自动用首字徽章。
 - **先网页、后图片**：海报是一张 1080px 宽的网页，页面上能预览、点按钮下载 2 倍高清 PNG；命令行也能直接导出。
 - **页面自包含**：字体按用到的字取子集内嵌，html2canvas 内置，不依赖外部资源，国内打开和导出也稳定。
 - **有检查**：生成前检查 spec（字段、公司引用、标题字数、分类数），导出有手机窄屏和字体回退两种场景的自动验收。
@@ -82,10 +82,10 @@ poster-kit/
 
 ## 配置 logo 来源
 
-默认来源是 [MrChartist/global-stock-logos](https://github.com/MrChartist/global-stock-logos)。可用环境变量换成自己的 fork 或修正图目录：
+默认来源是 [wenjinliuu/global-stock-logos](https://github.com/wenjinliuu/global-stock-logos)。可用环境变量换成自己的仓库或修正图目录：
 
 ```bash
-export POSTER_LOGO_REPOS="me/global-stock-logos@main,MrChartist/global-stock-logos@main"
+export POSTER_LOGO_REPOS="me/global-stock-logos@main,wenjinliuu/global-stock-logos@main"
 export POSTER_LOGO_OVERRIDES="/path/to/my-overrides,https://raw.githubusercontent.com/me/poster-kit/main/assets/logo-overrides"
 ```
 
@@ -97,4 +97,4 @@ export POSTER_LOGO_OVERRIDES="/path/to/my-overrides,https://raw.githubuserconten
 
 ## 版权
 
-代码以 [MIT](LICENSE) 协议提供；图标来自 [Lucide](https://lucide.dev)（ISC），生成时按需下载内嵌。公司 logo 归各自所有者，仅用于识别；logo 仓库的数据来源和条款见其 [DATA-SOURCES](https://github.com/MrChartist/global-stock-logos/blob/main/DATA-SOURCES.md)。海报内容不构成投资建议。
+代码以 [MIT](LICENSE) 协议提供；图标来自 [Lucide](https://lucide.dev)（ISC），生成时按需下载内嵌。公司 logo 归各自所有者，仅用于识别；logo 仓库说明见 [wenjinliuu/global-stock-logos](https://github.com/wenjinliuu/global-stock-logos)。海报内容不构成投资建议。

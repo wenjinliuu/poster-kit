@@ -4,7 +4,7 @@
 用法：
     python3 fetch_logos.py spec.json logos.json [--tradingview]
 
-公司键支持三种写法（覆盖 global-stock-logos 的 68 个市场）：
+公司键支持三种写法（覆盖 global-stock-logos 的 20 个全球核心市场）：
     交易所:代码     SZSE:300308  HKEX:700  NASDAQ:NVDA  TSE:7203  KRX:005930  TWSE:2330  LSE:AZN
     Yahoo 后缀      300308.SZ  688008.SH  0700.HK  7203.T  005930.KS  2330.TW  AZN.L  SAP.DE
     市场:代码       japan:7203  korea:005930（市场名即 logo 仓库的目录名）
@@ -12,13 +12,13 @@
 
 取用顺序（找到即停）：
     1. 手工修正版   本地或仓库里的 assets/logo-overrides/{交易所或市场}_{代码}.png|svg
-    2. logo 仓库    默认 MrChartist/global-stock-logos（先走 jsDelivr，再走 raw.githubusercontent）
+    2. logo 仓库    默认 wenjinliuu/global-stock-logos（优先 raw.githubusercontent，备用 GitHub Pages）
     3. TradingView  只有加 --tradingview 或设 POSTER_LOGO_TRADINGVIEW=1 才用（网页内部接口，少量按需）
     4. 都没有       不输出，海报里用首字徽章兜底
 
 可用环境变量改来源（逗号分隔，按顺序尝试）：
     POSTER_LOGO_OVERRIDES   修正版位置，本地目录或 URL 前缀
-    POSTER_LOGO_REPOS       logo 仓库，写成 owner/repo@分支，如 "me/global-stock-logos@main,MrChartist/global-stock-logos@main"
+    POSTER_LOGO_REPOS       logo 仓库，写成 owner/repo@分支，如 "me/global-stock-logos@main,wenjinliuu/global-stock-logos@main"
 
 输出：{"SZSE:300308": {"src": "data:image/png;base64,...", "from": "repo"}, ...}
 SVG 在装了 cairosvg 时转成 256px PNG，否则原样内嵌；海报页面不加载外部图片，外链会导致导出空白。
@@ -37,9 +37,7 @@ import urllib.request
 HERE = pathlib.Path(__file__).resolve().parent
 LOCAL_OVERRIDES = HERE.parent.parent.parent / "assets" / "logo-overrides"  # 在仓库里直接运行时
 DEFAULT_OVERRIDES = "https://raw.githubusercontent.com/wenjinliuu/poster-kit/main/assets/logo-overrides"
-DEFAULT_REPOS = "MrChartist/global-stock-logos@main"
-REPO_URLS = ("https://cdn.jsdelivr.net/gh/{repo}@{ref}/logos/{dir}/{code}.{ext}",
-             "https://raw.githubusercontent.com/{repo}/{ref}/logos/{dir}/{code}.{ext}")
+DEFAULT_REPOS = "wenjinliuu/global-stock-logos@main"
 TV_SCAN = "https://scanner.tradingview.com/{market}/scan"
 TV_LOGO = "https://s3-symbol-logo.tradingview.com/{logoid}.svg"
 
@@ -151,12 +149,21 @@ def from_overrides(market, ex, code):
     return None
 
 
+def repo_urls(repo, ref, market, code, ext):
+    urls = [f"https://raw.githubusercontent.com/{repo}/{ref}/logos/{market}/{code}.{ext}"]
+    owner, _, name = repo.partition("/")
+    if owner and name and ref in ("main", "master"):
+        urls.append(f"https://{owner}.github.io/{name}/logos/{market}/{code}.{ext}")
+    return urls
+
+
 def from_repos(market, code):
     for spec in sources("POSTER_LOGO_REPOS", DEFAULT_REPOS):
         repo, _, ref = spec.partition("@")
+        ref = ref or "main"
         for ext in ("svg", "png"):
-            for tpl in REPO_URLS:
-                b = http(tpl.format(repo=repo, ref=ref or "main", dir=market, code=code, ext=ext))
+            for url in repo_urls(repo, ref, market, code, ext):
+                b = http(url)
                 if b:
                     return b, ext
     return None
