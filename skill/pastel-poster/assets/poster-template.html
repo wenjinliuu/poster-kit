@@ -32,7 +32,7 @@ section.ver{margin-top:28px;display:grid;gap:10px}
 .poster{width:1080px;box-sizing:border-box;padding:76px 72px 52px;position:relative;overflow:hidden;
   --ink:#16172a;--ink2:#444760;--ink3:#8e91a7;--track:#eceef4;--axis:#dcdfe9;
   --p-body:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;--p-title:"Noto Sans SC","PingFang SC",sans-serif;--p-num:"Plus Jakarta Sans","Noto Sans SC",sans-serif;
-  font-family:var(--p-body);color:var(--ink);background:linear-gradient(180deg,#ffffff 0,#fafbfd 560px,#f7f8fc 100%);display:flex;flex-direction:column;gap:30px}
+  font-family:var(--p-body);color:var(--ink);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#ffffff 0,#fafbfd 560px,#f7f8fc 100%);display:flex;flex-direction:column;gap:30px}
 .poster *{box-sizing:border-box}
 .poster > *:not(.bg-obj){position:relative;z-index:1}
 .bg-obj{position:absolute;top:-20px;right:-90px;width:620px;display:flex;justify-content:flex-end;z-index:0;pointer-events:none}
@@ -722,7 +722,7 @@ function head(s,lvl){if(!s.title||NOHEAD.has(s.type))return "";
   return `<div class="card-h"><h3>${SPEC.numbered?`<i class="num">${++NUM}</i>`:""}${rich(s.title)}</h3><span>${esc(s.note||"")}</span></div>`}
 function section(s,ctx){const f=SEC[s.type];if(!f)return "";
   if(s.type==="group")return `<div class="card">${s.title?`<div class="card-h"><h3>${SPEC.numbered?`<i class="num">${++NUM}</i>`:""}${rich(s.title)}</h3><span>${esc(s.note||"")}</span></div>`:""}${s.sections.map(c=>section(c,"sub")).join("")}</div>`;
-  if(s.type==="row")return `<div class="row" style="--n:${s.sections.length}">${s.sections.map(c=>section(c,"row")).join("")}</div>`;
+  if(s.type==="row")return `<div class="row" style="--n:${s.sections.length}">${s.sections.map(c=>section(c,ctx==="sub"?"sub":"row")).join("")}</div>`;
   const body=f(s)+(s.caption?`<div class="cap">${rich(s.caption)}</div>`:"");
   if(ctx==="sub")return `<div class="sub">${head(s,"sub")}${body}</div>`;
   if(s.card!==false&&(CARD.has(s.type)||(ctx==="row"&&!NOHEAD.has(s.type))))return `<div class="card">${head(s)}${body}</div>`;
