@@ -55,7 +55,7 @@ section.ver{margin-top:28px;display:grid;gap:10px}
 
 /* 公司徽章 */
 .badge{width:var(--bs,60px);height:var(--bs,60px);flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;
-  font-weight:900;font-size:calc(var(--bs,60px)*.42);line-height:1;color:var(--c,#5b4cff);background:#fff;border:2px solid var(--rc,var(--g-soft,#e4e6ee));box-sizing:border-box;background-clip:padding-box;font-family:var(--p-num)}
+  font-weight:900;font-size:calc(var(--bs,60px)*.42);line-height:1;color:var(--c,#1696f0);background:#fff;border:2px solid var(--rc,var(--g-soft,#e4e6ee));box-sizing:border-box;background-clip:padding-box;font-family:var(--p-num)}
 .badge img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .co{display:flex;align-items:center;gap:14px;min-width:0}
 .co-t{display:grid;min-width:0}
@@ -480,14 +480,13 @@ const albers=(lon,lat)=>{const r=Math.PI/180,p0=29.5*r,p1=45.5*r,n=(Math.sin(p0)
   raw=(l,p)=>{const q=Math.sqrt(C-2*n*Math.sin(p))/n;return [q*Math.sin(l*n),r0-q*Math.cos(l*n)]},cc=raw(-.6*r,38.7*r),k=1300;
   let l=(lon+96)*r;l=((l+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const q=raw(l,lat*r);return [487.5-k*cc[0]+k*q[0],305+k*cc[1]-k*q[1]]};
 
-/* ---------- 配色：8 个主分类色 + 2 个辅助色（已过色盲区分校验），各风格共用 ---------- */
-// 主分类色 8 个（避开涨跌红绿，按顺序分配，相邻两色差异大）：靛紫 天蓝 琥珀 紫罗兰 湖青 洋红 珊瑚橙 宝蓝
-const CATS=["#5b4cff","#1296f0","#f5a314","#a04cf5","#00a8c6","#d23fd8","#ff6b2c","#2b6cf2"];
-// 辅助色 2 个：玫红 青柠绿。色相离涨跌色不远，只在分类多、和涨跌无关的图表里接在 8 色后面用（第 9、10 类），
-// 不做强调色、主题色，不用在有涨跌色的版块里
-const EXTRA=["#f0347f","#84cc16"];
-// 限制使用 3 个（就是或很接近涨跌红绿）：翠绿 草绿 朱红。只给 logo 描边、品牌字标；分类超过 10 个或手动指定时才用
-const LIMITED=["#0fb57b","#4cb82e","#f2413d"];
+/* ---------- 配色：雾彩 14 色（10 个通用清透主色 + 1 个次级暖红 + 3 个品牌/涨跌专色），已淘汰 #5b4cff 靛紫 ---------- */
+// 通用主分类色 10 个（避开涨跌红绿，相邻色差拉开）：晴天蓝 珊瑚橙 海沫青 柔薰衣紫 晴琥珀 明钴蓝 樱莓粉 碧湖青 矢车菊蓝 柔兰紫
+const CATS=["#1696f0","#ff6a36","#0ec0b4","#a178f7","#ff9f1a","#3170f2","#f0488a","#00a9c7","#6884f5","#cf5adc"];
+// 次级暖红（双红同框错层或超 10 类时接续使用）
+const EXTRA=["#fb5d76"];
+// 实体品牌 / 涨跌专色 3 个：翡翠绿 春芽绿(NVDA) 绯红(TSMC/AMD/AVGO/TSLA)
+const LIMITED=["#0fb586","#26c260","#ea384d"];
 const ALLC=[...CATS,...EXTRA,...LIMITED];
 // 默认只有“清透”。以后新增风格在这里加一项，并在 CSS 里写 .poster[data-v="新id"] 的差异。
 // 渐变只用同色深浅：bar 从浅到深、横幅从深到浅，不跨色相。
@@ -495,7 +494,7 @@ const VERSIONS={
   clear:{name:"雾彩 · 清透",tint:.94,banner:a=>`linear-gradient(100deg,${mix(a,K,.14)} 0%,${a} 55%,${mix(a,W,.16)} 100%)`}
 };
 const tone=(c,dir="90deg")=>`linear-gradient(${dir},${mix(c,W,.32)},${c})`;
-const UPDOWN={cn:{up:"#e8364a",down:"#0fb57b"},us:{up:"#0fb57b",down:"#e8364a"}};
+const UPDOWN={cn:{up:"#ea384d",down:"#0fb586"},us:{up:"#0fb586",down:"#ea384d"}};
 const W="#ffffff",K="#000000";
 const hex2rgb=h=>{h=h.replace("#","");const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
 const mix=(a,b,t)=>{const x=hex2rgb(a),y=hex2rgb(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
@@ -565,12 +564,10 @@ function hsl(h){const[r,g,b]=hex2rgb(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math
 function snapIn(c,list){if(!c)return null;c=c.toLowerCase();if(list.includes(c))return c;const[h,sat,l]=hsl(c);
   if(sat<.2||l<.12||l>.93)return null;let best=null,bd=1e9;
   list.forEach(k=>{const[h2,,l2]=hsl(k),dh=Math.min(Math.abs(h-h2),360-Math.abs(h-h2)),d=dh+Math.abs(l-l2)*60;if(d<bd){bd=d;best=k}});return best}
-// 主题色只从 6 个冷色里选：暖色（红、橙、黄）做大标题发土、又和涨红打架，统一回到默认靛紫；绿色品牌 → 湖青。写 exact_color 才用原色
-const THEMES=["#5b4cff","#1296f0","#a04cf5","#00a8c6","#d23fd8","#2b6cf2"];
-function snapTheme(c){if(!c)return CATS[0];if(SPEC.exact_color)return c.toLowerCase();const[h,sat,l]=hsl(c);
+// 主题色吸附到雾彩 14 色清透档（支持红/绿/橙等鲜明品牌色同步，无鲜明彩色时默认晴天蓝 #1696f0）；写 exact_color 才用原色
+const THEMES=["#1696f0","#00a9c7","#0ec0b4","#3170f2","#6884f5","#a178f7","#cf5adc","#f0488a","#ea384d","#ff6a36","#ff9f1a","#26c260","#0fb586"];
+function snapTheme(c){if(!c)return CATS[0];if(SPEC.exact_color)return c.toLowerCase();const[,sat,l]=hsl(c);
   if(sat<.2||l<=.12||l>=.93)return CATS[0];
-  if(h>=70&&h<=170)return "#00a8c6";
-  if(h<70||h>=340)return CATS[0];
   return snapIn(c,THEMES)||CATS[0]}
 const ACC=snapTheme(SPEC.accent||BRANDC[0]);
 // 分类色：强调色（品牌色）和品牌辅色排前面，再接 8 色里和它们不太像的；强调色本身是 8 色之一时直接从它轮转
@@ -578,13 +575,13 @@ const cdist=(a,b)=>{const x=hex2rgb(a),y=hex2rgb(b);return Math.hypot(x[0]-y[0],
 // 分类色：从强调色开始轮转 8 个主分类色，接 2 个辅助色（第 9、10 类），再接限制使用的 3 个（分类超过 10 个才用到）
 const NC=CATS.length+EXTRA.length;
 const PAL=[...(CATS.includes(ACC)?[...CATS.slice(CATS.indexOf(ACC)),...CATS.slice(0,CATS.indexOf(ACC))]:[ACC,...CATS.filter(c=>cdist(c,ACC)>110)]),...EXTRA,...LIMITED];
-// 文字安全色：太浅的颜色（黄、浅青等品牌色）用作文字时自动加深，保证在白底上看得清
+// 文字安全色：仅微压过浅颜色避免刺眼或发飘，不把鲜亮主色压成暗棕/锈橙
+const INK_MAP={"#1696f0":"#0b82d6","#3170f2":"#225fdd","#00a9c7":"#008da8","#0ec0b4":"#069e94","#ff6a36":"#e75420","#ff9f1a":"#dc7c00","#6884f5":"#506de6","#a178f7":"#875ce8","#cf5adc":"#b73ec5","#f0488a":"#d83071","#ea384d":"#d6243a","#fb5d76":"#e1405a","#26c260":"#18a44c","#0fb586":"#079a70"};
 const lum=h=>{const[r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
-// 文字用的深色档：一般颜色先混黑再保证对比度；黄、琥珀、青柠绿直接走 ink（先混黑会发褐、发橄榄）
-const deep=(c,t)=>{const h=hsl(c)[0];return h>=25&&h<=100?ink(c):ink(mix(c,K,t))};
-// 黄、琥珀往黑里压会变成芥末黄、土褐色，改往深橙压；青柠绿往黑里压会变橄榄绿，改往深绿压。加深后仍然干净
-function ink(c){const h=hsl(c)[0],to=h>=25&&h<=70?"#c2410c":h>70&&h<=100?"#3f6212":K;let x=c;for(let t=.1;t<.9&&1.05/(lum(x)+.05)<3.2;t+=.08)x=mix(c,to,t);return x}
-const UD=UPDOWN[SPEC.updown||"cn"];const GRAY="#b8bdc8",DIM="#a3a9b8";
+const deep=(c,t)=>{const k=INK_MAP[String(c).toLowerCase()];if(k)return k;const h=hsl(c)[0];return h>=25&&h<=100?ink(c):ink(mix(c,K,Math.min(t,.12)))};
+// 黄、琥珀往深橘压（禁混黑变褐）；青柠往深绿压
+function ink(c){const k=INK_MAP[String(c).toLowerCase()];if(k)return k;const h=hsl(c)[0],to=h>=25&&h<=70?"#c2410c":h>70&&h<=100?"#18a44c":K;let x=c;for(let t=.08;t<.7&&1.05/(lum(x)+.05)<3.0;t+=.07)x=mix(c,to,t);return x}
+const UD=UPDOWN[SPEC.updown||"cn"];const GRAY="#9aa2b6",DIM="#686f86";
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<em>$1</em>").replace(/\n/g,"<br>"); // **重点** 显示为强调，\n 换行
 const sign=v=>typeof v!=="number"?esc(v):(v>0?"+":v<0?"−":"")+fmt(Math.abs(v));
 const autoTone=s=>/^\s*\+/.test(String(s))?"up":/^\s*[-−]/.test(String(s))?"down":"";

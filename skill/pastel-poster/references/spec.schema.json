@@ -67,7 +67,7 @@
     "accent": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$",
-      "description": "强调色，默认靛紫 #5b4cff"
+      "description": "强调色，默认晴天蓝 #1696f0（建议按题材轮换）"
     },
     "updown": {
       "enum": [
