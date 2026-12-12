@@ -78,8 +78,13 @@
     },
     "versions": {
       "type": "array",
+      "description": "版式版本：clear（雾彩·清透卡片，默认）、editorial（雾彩·开放刊物，去外框长文推荐）",
       "items": {
-        "type": "string"
+        "type": "string",
+        "enum": [
+          "clear",
+          "editorial"
+        ]
       }
     },
     "companies": {

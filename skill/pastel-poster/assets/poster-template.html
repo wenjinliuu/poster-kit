@@ -462,6 +462,19 @@ section.ver{margin-top:28px;display:grid;gap:10px}
 /* 版本差异 */
 .poster[data-v="clear"]{background:linear-gradient(180deg,#ffffff 0,#fbfcfe 100%)}
 .poster[data-v="clear"] .card,.poster[data-v="clear"] .kpi{box-shadow:none;border:1.5px solid #eceef5}
+.poster[data-v="editorial"]{background:#ffffff;padding:64px 66px 48px;gap:32px}
+.poster[data-v="editorial"] > .card{background:transparent;box-shadow:none;border:none;border-radius:0;border-top:1px solid #eceef5;padding:26px 0 0;position:relative}
+.poster[data-v="editorial"] > .card::before{content:"";position:absolute;top:-1.5px;left:0;width:44px;height:3px;border-radius:999px;background:var(--accent)}
+.poster[data-v="editorial"] .row{gap:28px}
+.poster[data-v="editorial"] > .row{border-top:1px solid #eceef5;padding-top:26px;position:relative}
+.poster[data-v="editorial"] > .row::before{content:"";position:absolute;top:-1.5px;left:0;width:44px;height:3px;border-radius:999px;background:var(--accent)}
+.poster[data-v="editorial"] .row > .card{background:transparent;box-shadow:none;border:none;border-radius:0;padding:0}
+.poster[data-v="editorial"] .row > .card + .card{border-left:1px solid #e8ebf4;padding-left:28px}
+.poster[data-v="editorial"] .card-h h3{font-size:27px}
+.poster[data-v="editorial"] .card-h h3 .num{width:36px;height:36px;font-size:18px;margin-right:12px}
+.poster[data-v="editorial"] .kpi{box-shadow:none;background:#ffffff;border:1.5px solid #eceef5;border-radius:22px}
+.poster[data-v="editorial"] .mcard,.poster[data-v="editorial"] .mxc{background:#f6f8fb;border:1px solid #ebeff5;border-radius:18px}
+.poster[data-v="editorial"] .p-foot{border-top:1.5px solid #e4e7f2;padding-top:18px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -488,10 +501,10 @@ const EXTRA=["#fb5d76"];
 // 实体品牌 / 涨跌专色 3 个：翡翠绿 春芽绿(NVDA) 绯红(TSMC/AMD/AVGO/TSLA)
 const LIMITED=["#0fb586","#26c260","#ea384d"];
 const ALLC=[...CATS,...EXTRA,...LIMITED];
-// 默认只有“清透”。以后新增风格在这里加一项，并在 CSS 里写 .poster[data-v="新id"] 的差异。
-// 渐变只用同色深浅：bar 从浅到深、横幅从深到浅，不跨色相。
+// 默认“清透”卡片版式；可选“开放刊物”去外框长文版式。渐变只用同色深浅，不跨色相。
 const VERSIONS={
-  clear:{name:"雾彩 · 清透",tint:.94,banner:a=>`linear-gradient(100deg,${mix(a,K,.14)} 0%,${a} 55%,${mix(a,W,.16)} 100%)`}
+  clear:{name:"雾彩 · 清透",tint:.94,banner:a=>`linear-gradient(100deg,${mix(a,K,.14)} 0%,${a} 55%,${mix(a,W,.16)} 100%)`},
+  editorial:{name:"雾彩 · 开放刊物",tint:.95,banner:a=>`linear-gradient(100deg,${mix(a,K,.14)} 0%,${a} 55%,${mix(a,W,.16)} 100%)`}
 };
 const tone=(c,dir="90deg")=>`linear-gradient(${dir},${mix(c,W,.32)},${c})`;
 const UPDOWN={cn:{up:"#ea384d",down:"#0fb586"},us:{up:"#0fb586",down:"#ea384d"}};
