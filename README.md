@@ -4,22 +4,30 @@
 
 *A universal AI Agent Skill that turns any topic into a clean Chinese infographic poster (HTML page + 2× high-res PNG): "Misty Pastel" card & open-editorial layouts, 40+ chart and diagram blocks, icons, and official company wordmarks and logos across major global stock markets.*
 
+### 热门专题与开放刊物（`editorial` 版式 · 矢量架构图 · 日常速查）
 <p>
-<img src="docs/images/earnings-skhynix.jpg" width="24%" alt="财报速览">
-<img src="docs/images/financing-meta.jpg" width="24%" alt="公司事件速览">
-<img src="docs/images/city-life.jpg" width="24%" alt="数据报告">
-<img src="docs/images/sleep-guide.jpg" width="24%" alt="科普指南">
-</p>
-<p>
-<img src="docs/images/stock-trend.jpg" width="16%" alt="股价走势">
-<img src="docs/images/market-daily.jpg" width="16%" alt="行情日报">
-<img src="docs/images/supply-chain.jpg" width="16%" alt="产业链名单">
-<img src="docs/images/global-semis.jpg" width="16%" alt="跨市场名单">
-<img src="docs/images/etf-holdings.jpg" width="16%" alt="持仓占比">
-<img src="docs/images/capex-stats.jpg" width="16%" alt="数据统计">
+<img src="docs/images/nvidia-rack-leasing.jpg" width="24%" alt="AI 算力产业链开放刊物与矢量架构图">
+<img src="docs/images/financing-meta.jpg" width="24%" alt="公司事件速览（开放刊物）">
+<img src="docs/images/ai-workflow-compare.jpg" width="24%" alt="AI 编程工作流横评">
+<img src="docs/images/coffee-caffeine.jpg" width="24%" alt="常见饮品咖啡因与含糖速查">
 </p>
 
-<sub>财报、融资、日报为示例数据，城市生活报告为虚构数据，股价走势的行情为真实数据、目标价为示例，只演示版式。</sub>
+### 财经、行情与生活全图鉴（`clear` 清透卡片 · 40+ 图表）
+<p>
+<img src="docs/images/earnings-skhynix.jpg" width="19%" alt="财报速览">
+<img src="docs/images/stock-trend.jpg" width="19%" alt="股价走势与目标价">
+<img src="docs/images/capex-stats.jpg" width="19%" alt="数据统计与资金流向">
+<img src="docs/images/market-daily.jpg" width="19%" alt="行情日报">
+<img src="docs/images/supply-chain.jpg" width="19%" alt="产业链名单">
+</p>
+<p>
+<img src="docs/images/city-life.jpg" width="24%" alt="通用数据报告与全图表">
+<img src="docs/images/sleep-guide.jpg" width="24%" alt="健康与科普指南">
+<img src="docs/images/etf-holdings.jpg" width="24%" alt="ETF 持仓占比">
+<img src="docs/images/global-semis.jpg" width="24%" alt="跨市场名单">
+</p>
+
+<sub>除英伟达以租代售专题（公开财报与媒体报道整理）和股价走势（真实日线 + 示例目标价）外，其余财报、融资、日报、城市、咖啡因与 AI 工作流示例均为演示或估算参考数据，仅用于展示版式与图表能力。</sub>
 
 ## 能做什么
 

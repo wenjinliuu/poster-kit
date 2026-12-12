@@ -97,6 +97,6 @@ curl -sfL --max-time 30 -o /tmp/poster-kit.tgz https://codeload.github.com/wenji
 - `assets/poster-template.html`：海报模板（样式、版块渲染、背景物件、下载）
 - `assets/vendor/html2canvas.min.js`：导出用的 html2canvas 1.4.1
 - `assets/us-states.json`：`map` 版块用的美国本土 48 州州界（us-atlas 简化，约 20KB），用到地图时才注入
-- `examples/`：财报速览、融资事件、行情日报、城市生活报告、睡眠科普、产业链名单、跨市场名单、持仓占比、资本开支统计九个完整示例（财报、融资、日报、城市为示例或虚构数据，只演示版式）
+- `examples/`：财报速览、融资事件（开放刊物）、AI 编程工作流横评（含矢量架构图）、咖啡因饮食科普、股价走势、行情日报、城市生活报告、睡眠科普、产业链名单、跨市场名单、持仓占比、资本开支统计十二个完整示例（除股价日线外为示例或估算数据，只演示版式）
 - `references/`：资料卡、分析与大纲 `story.md`，海报类型配方 `recipes.md`（常问的问题、收集清单、常见排法），图表选型 `charts.md`，版块、配色、风格、版式关卡、logo 规则、`spec.schema.json`
 - `requirements.txt`：可选依赖（cairosvg、Pillow、playwright）

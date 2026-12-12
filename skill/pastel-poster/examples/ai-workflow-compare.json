@@ -1,0 +1,148 @@
+{
+  "file": "ai-workflow-compare",
+  "eyebrow": "效率与工具 · AI 编程工作流横评",
+  "tag": "概念框架 · 示意评分",
+  "accent": "#00a9c7",
+  "versions": [
+    "editorial"
+  ],
+  "numbered": true,
+  "object": "robot",
+  "title": [
+    "AI 编程怎么选？",
+    "三种工作流横评",
+    "从行内补全到自主 Agent，按复杂度选工具"
+  ],
+  "sections": [
+    {
+      "type": "html",
+      "title": "核心架构图：三种工作流的协作边界",
+      "note": "实线 = 日常人机主循环 · 虚线 = 自主升级路径",
+      "html": "<div style='position:relative;width:100%;height:262px;background:#ffffff;border:1.5px solid #eceef5;border-radius:20px;overflow:hidden;font-family:\"Noto Sans SC\",sans-serif'><svg viewBox='0 0 948 262' style='position:absolute;inset:0;width:100%;height:100%;display:block' fill='none' xmlns='http://www.w3.org/2000/svg'><line x1='24' y1='170' x2='924' y2='170' stroke='#eceff6' stroke-width='1.2' stroke-dasharray='5 5'/><path d='M286,78 L342,78' stroke='#1696f0' stroke-width='2.4'/><path d='M338,72.5 L348,78 L338,83.5 Z' fill='#1696f0'/><path d='M600,78 L656,78' stroke='#00a9c7' stroke-width='2.4'/><path d='M652,72.5 L662,78 L652,83.5 Z' fill='#00a9c7'/><path d='M156,136 L156,190' stroke='#9aa2b6' stroke-width='2' stroke-dasharray='5 4'/><path d='M474,136 L474,190' stroke='#9aa2b6' stroke-width='2' stroke-dasharray='5 4'/><path d='M792,136 L792,190' stroke='#9aa2b6' stroke-width='2' stroke-dasharray='5 4'/></svg><div style='position:absolute;left:24px;top:24px;width:262px;background:#f9fcff;border:1.5px solid #84cbf9;border-radius:16px;padding:12px 15px'><div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:5px'><b style='font-size:16px;font-weight:900;color:#16172a'>L1 行内补全</b><span style='font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6f4fe;color:#0b82d6'>毫秒响应</span></div><div style='font-size:12.6px;line-height:1.45;color:#444861'>Tab 续写当前函数与样板代码，人始终握方向盘</div></div><div style='position:absolute;left:348px;top:24px;width:252px;background:#f7fdfe;border:1.5px solid #7cd7e8;border-radius:16px;padding:12px 15px'><div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:5px'><b style='font-size:16px;font-weight:900;color:#16172a'>L2 对话协作</b><span style='font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e3f7fb;color:#008da8'>多文件编辑</span></div><div style='font-size:12.6px;line-height:1.45;color:#444861'>按需求拆步修改多文件，人逐轮审查 diff 再合并</div></div><div style='position:absolute;left:662px;top:24px;width:262px;background:#fbf9ff;border:1.5px solid #cbb7fb;border-radius:16px;padding:12px 15px'><div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:5px'><b style='font-size:16px;font-weight:900;color:#16172a'>L3 自主 Agent</b><span style='font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f1ebfe;color:#875ce8'>闭环验证</span></div><div style='font-size:12.6px;line-height:1.45;color:#444861'>自主查库、改代码、跑测试并修错，人只审最终验收</div></div><div style='position:absolute;left:24px;top:190px;width:262px;background:#f7f9fc;border:1.2px dashed #c8cfdf;border-radius:12px;padding:8px 13px;font-size:12.4px;color:#444861'><b style='color:#16172a'>适合：</b>熟手写新功能、接口联调</div><div style='position:absolute;left:348px;top:190px;width:252px;background:#f7f9fc;border:1.2px dashed #c8cfdf;border-radius:12px;padding:8px 13px;font-size:12.4px;color:#444861'><b style='color:#16172a'>适合：</b>局部重构、排查定位 Bug</div><div style='position:absolute;left:662px;top:190px;width:262px;background:#f7f9fc;border:1.2px dashed #c8cfdf;border-radius:12px;padding:8px 13px;font-size:12.4px;color:#444861'><b style='color:#16172a'>适合：</b>跨模块迁移、批量补测试</div></div>"
+    },
+    {
+      "type": "row",
+      "sections": [
+        {
+          "type": "radar",
+          "title": "五维能力画像（示意）",
+          "note": "满分 100 · 非官方评测",
+          "axes": [
+            "响应速度",
+            "跨文件理解",
+            "可控度",
+            "长任务闭环",
+            "上手门槛低"
+          ],
+          "size": 340,
+          "series": [
+            {
+              "name": "L1 行内补全",
+              "values": [95, 35, 92, 20, 95]
+            },
+            {
+              "name": "L2 对话协作",
+              "values": [72, 75, 80, 58, 82]
+            },
+            {
+              "name": "L3 自主 Agent",
+              "values": [42, 94, 58, 92, 60],
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "type": "quadrant",
+          "title": "选型四象限：范围 × 确定性",
+          "y_title": "跨文件范围大",
+          "x_title": "有清晰验收测试",
+          "cells": [
+            {
+              "title": "交给 Agent",
+              "items": ["单测补齐", "依赖升级", "批量迁移"]
+            },
+            {
+              "title": "分步协作",
+              "items": ["新架构原型", "复杂需求探索"]
+            },
+            {
+              "title": "秒级补全",
+              "items": ["日常业务代码", "样式与文案微调"],
+              "tone": 2
+            },
+            {
+              "title": "先定规格",
+              "items": ["核心支付逻辑", "无测试老代码"],
+              "tone": "gray"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "L1 行内补全 vs L3 自主 Agent：日常怎么搭配？",
+      "left": {
+        "title": "L1 行内补全",
+        "icon": "zap",
+        "tone": "gray"
+      },
+      "right": {
+        "title": "L3 自主 Agent",
+        "icon": "bot"
+      },
+      "rows": [
+        {
+          "label": "交互方式",
+          "left": "边敲边 Tab 接受",
+          "right": "给目标与边界，后台跑完再验收",
+          "winner": "right"
+        },
+        {
+          "label": "单次耗时",
+          "left": "毫秒级，零打断心流",
+          "right": "数分钟，需等待命令与测试",
+          "winner": "left"
+        },
+        {
+          "label": "自动化验证",
+          "left": "仅静态补全，人手动跑测试",
+          "right": "自动跑构建、单测、修报错",
+          "winner": "right"
+        },
+        {
+          "label": "核心风险",
+          "left": "局部短视，难顾全站一致性",
+          "right": "需求含糊时容易过度改动",
+          "winner": "left"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "三条最省心的搭配建议",
+      "cols": 3,
+      "items": [
+        {
+          "icon": "file-text",
+          "title": "先对齐大纲再放权",
+          "sub": "长任务先让 Agent 出方案，确认边界后再改代码"
+        },
+        {
+          "icon": "circle-check",
+          "title": "把测试当护栏",
+          "sub": "有明确单测或构建命令的任务，Agent 收益最高"
+        },
+        {
+          "icon": "git-branch",
+          "title": "大改走独立分支",
+          "sub": "隔离工作区便于随时对比 diff 与一键回滚"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    "说明：能力画像与场景划分为通用工程经验总结与概念示意（非任何单一产品官方基准评测），制图仅用于演示开放刊物与矢量架构图版式。",
+    "仅供参考。"
+  ]
+}
