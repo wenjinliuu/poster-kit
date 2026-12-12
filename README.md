@@ -1,8 +1,8 @@
 # poster-kit
 
-**pastel-poster**：一个把任何话题做成中文信息海报的 Claude 技能。给它资料或让它上网查，它会按海报类型收集信息、选合适的图表，生成“雾彩·清透”风格的海报网页，再导出高清 PNG。财经（财报、融资、行情、产业链）和日常话题（科普、数据报告、对比评测）都能做。
+**pastel-poster**：一个把任何话题做成中文信息海报的**通用 AI 技能（Agent Skill）**，适用于 Claude、Codex、Antigravity / Gemini、Cursor 等支持技能或代码执行的 AI 助手。给它资料或让它上网查，它会按海报类型收集信息、选合适的图表，生成「雾彩·清透」卡片版式或「雾彩·开放刊物」长文版式的海报网页，再导出 2 倍高清 PNG。财经（财报、融资、行情、产业链）和日常话题（科普、数据报告、对比评测）都能做。
 
-*A Claude skill that turns any topic into a clean Chinese infographic poster (HTML page + high-res PNG): 40+ chart and layout blocks, icons, official company wordmarks and logos from 20 major global stock markets.*
+*A universal AI Agent Skill that turns any topic into a clean Chinese infographic poster (HTML page + 2× high-res PNG): "Misty Pastel" card & open-editorial layouts, 40+ chart and diagram blocks, icons, and official company wordmarks and logos across major global stock markets.*
 
 <p>
 <img src="docs/images/earnings-skhynix.jpg" width="24%" alt="财报速览">
@@ -26,21 +26,44 @@
 - **先分析再画**：查到的资料全部记进资料卡（标来源、日期、口径，不做筛选），再找出这次最重要的变化、读者会问的问题，用比较和拆分找原因，写成大纲后才定版块和图，见 [`story.md`](skill/pastel-poster/references/story.md)。
 - **十一种海报类型的配方**：财报速览、公司事件、产业链名单、持仓构成、数据统计、行情日报、研报观点、知识科普、通用数据报告、事件始末、对比评测，每种给常问的问题、信息收集清单和常见排法，见 [`recipes.md`](skill/pastel-poster/references/recipes.md)。
 - **按“想说明什么”选图**：参考 FT 图表词汇表的九类关系（排序、变化、偏差、占比、相关、分布、流向……）和 AntV 的信息结构，整理成 [`charts.md`](skill/pastel-poster/references/charts.md) 选型表和常见错误清单。
+- **两套统一视觉骨架**：统一「雾彩 14 色」与零阴影细线美学，默认提供「雾彩·清透」（`clear`）卡片版式，长文资讯或深度专题可切「雾彩·开放刊物」（`editorial`）去外框杂志版式；抽象商业与产业链逻辑推荐静态 SVG + HTML 矢量架构图。
 - **40 多种版块**：
   - 数据图：横条 / 棒棒糖、柱状（分组、堆叠、区间、预估）、折线、环形、堆叠横条（含态度色阶）、散点 / 气泡（四象限）、坡度、哑铃、矩形树、漏斗、雷达、圆环进度、象形方格、桑基、小多图、热力表、偏离条、瀑布（确定 / 可选 / 计划三档）、实际 vs 预期、目标价刻度
   - 信息结构：时间线、步骤、循环、对比（逐项 / 优缺点）、四象限 / SWOT、树、金字塔、卡片、要点标签、提示框
-  - 都不合适时用 `draw` 自己画，配色和字体自动跟海报一致
-  - 见 [`sections.md`](skill/pastel-poster/references/sections.md)
-- **品牌感**：讲某家公司时头部放官方字标（自动从维基共享资源找，找不到按品牌色文字重建），强调色用品牌色；提到其他公司时自动带 logo。
+  - 都不合适时可用 `draw` 或静态 `html`（SVG + HTML）自定义图表与架构图，配色和字体自动跟海报一致
+  - 见 [`sections.md`](skill/pastel-poster/references/sections.md) 与 [`charts.md`](skill/pastel-poster/references/charts.md)
+- **品牌感**：讲某家公司时头部放官方字标（自动从维基共享资源找，找不到按品牌色文字重建），强调色按品牌色同步；提到其他公司时自动带 logo。
 - **图标**：要点、步骤、时间线、卡片可以写 Lucide 图标名（1500+ 个），生成时内嵌。
 - **行情接口**：`price` 版块只写股票代码，生成时自动取日线（雅虎财经，港股、A 股可回退腾讯行情），画收盘走势或 K 线、均线、成交量、事件标记和目标价喇叭口；多只股票可以自动换算涨跌幅放一张图比较。
 - **主题背景物件**：芯片、光模块、服务器、晶圆、数据库、硬币、柱群、电池、楼群、机器人，或用几何块自己拼。
-- **真实 logo**：美股（含 OTC ADR）、A 股、港台、日韩、欧洲核心等 20 个主要市场，代码写 `SZSE:300308`、`7203.T`、`2330.TW` 都行；取不到自动用首字徽章。
+- **真实 logo**：覆盖美股（含 OTC ADR）、A 股、港台、日韩、欧洲核心、澳新加印等全球主要市场 3 万余家公司，代码写 `SZSE:300308`、`7203.T`、`2330.TW` 都行；取不到自动用首字徽章。
 - **先网页、后图片**：海报是一张 1080px 宽的网页，页面上能预览、点按钮下载 2 倍高清 PNG；命令行也能直接导出。
 - **页面自包含**：字体按用到的字取子集内嵌，html2canvas 内置，不依赖外部资源，国内打开和导出也稳定。
 - **有检查**：生成前检查 spec（字段、公司引用、标题字数、分类数），导出有手机窄屏和字体回退两种场景的自动验收。
 
-## 快速开始
+## 怎么用（任意 AI 都能快速上手）
+
+### 方式 1：复制一段话丢给你的 AI（免安装，直接试用或自动安装）
+
+**直接开画（适合任何能联网或执行代码的 AI）：**
+
+```text
+请先读取 https://github.com/wenjinliuu/poster-kit 中的 skill/pastel-poster/SKILL.md，按里面的流程和规范帮我做一张「<你的主题>」中文信息海报（深度资讯优先用 editorial 开放刊物版式），输出网页并导出高清 PNG。
+```
+
+**一键安装到你的本地 AI 技能目录（适合 Codex、Claude Code、Antigravity、Cursor 等）：**
+
+```text
+请拉取 https://github.com/wenjinliuu/poster-kit，把其中的 skill/pastel-poster 安装到我当前环境的个人技能目录；以后我说“做海报 / 信息图 / 长图”时直接按这个技能执行。
+```
+
+### 方式 2：导入压缩包（支持技能上传的客户端）
+
+1. 到 [Releases](../../releases/tag/latest) 下载 `pastel-poster.zip`，在客户端的技能设置里导入（如 Claude 等，只需第一次）。
+2. 直接说“做一张 AI 光互连产业链的海报”之类的话，AI 会按 [`SKILL.md`](skill/pastel-poster/SKILL.md) 完成查资料、分析、大纲、生成与导出检查。
+3. 技能每次使用前会自动拉取本仓库 `main` 分支最新版，改动推到 `main` 即生效，无需重复上传。fork 后把 `SKILL.md` 第 0 步里的仓库名换成自己的即可。
+
+### 方式 3：本地命令行直接运行
 
 ```bash
 cd skill/pastel-poster
@@ -50,13 +73,7 @@ python3 scripts/fetch_logos.py examples/supply-chain.json logos.json
 python3 scripts/build_poster.py examples/supply-chain.json logos.json poster.html --standalone --png poster.png
 ```
 
-打开 `poster.html` 预览，或直接用 `poster.png`。不加 `--standalone` 输出的是 claude.ai Artifact 页面片段。
-
-## 在 Claude 里使用
-
-1. 到 [Releases](../../releases/tag/latest) 下载 `pastel-poster.zip`，在 Claude 的技能设置里上传（只需要第一次）。
-2. 对 Claude 说“做一张 AI 光互连产业链的海报”之类的话，技能会按 [`SKILL.md`](skill/pastel-poster/SKILL.md) 的流程查资料、分析、写大纲、写 spec、取 logo、生成并检查海报。
-3. 技能每次使用前会自动拉取本仓库 main 分支的最新版，所以改动推到 main 就生效，不用重新上传。fork 后把 `SKILL.md` 第 0 步里的仓库名换成自己的。
+打开 `poster.html` 预览，或直接用 `poster.png`。不加 `--standalone` 输出的是适合 Artifact 面板的页面片段。
 
 ## 结构
 

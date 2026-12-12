@@ -26,5 +26,5 @@ jobs:
         run: |
           git tag -f latest && git push -f origin latest
           gh release view latest >/dev/null 2>&1 \
-            || gh release create latest --title "pastel-poster（最新）" --notes "第一次安装时下载 pastel-poster.zip，在 Claude 的技能设置里上传。之后技能每次使用都会自动拉取 main 分支最新版，不需要重新上传。"
+            || gh release create latest --title "pastel-poster（最新）" --notes "通用 AI 信息海报技能包（Agent Skill）。可导入支持技能压缩包的客户端（如 Claude 等），或解压放入本地 AI 技能目录；之后每次使用会自动拉取 main 分支最新版，无需重复上传。"
           gh release upload latest pastel-poster.zip --clobber
